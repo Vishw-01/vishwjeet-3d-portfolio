@@ -54,14 +54,6 @@ type Planet = (typeof planets)[number];
 // INDIVIDUAL 3D PLANET
 // ========================================
 
-type PlanetProps = {
-  name: string;
-  color: string;
-  size: number;
-  distance: number;
-  speed: number;
-};
-
 function TechPlanet({
   planet,
   selected,
