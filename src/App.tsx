@@ -1,6 +1,6 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Float, Html } from '@react-three/drei';
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import type { Group } from 'three';
 import * as THREE from 'three';
 import './App.css';
@@ -142,7 +142,7 @@ useFrame((state, delta) => {
     document.body.style.cursor = 'auto';
   }}
 >
-  <sphereGeometry args={[planet.size, 32, 32]} />
+  <sphereGeometry args={[planet.size, 24, 24]} />
 
   <meshStandardMaterial
     color={planet.color}
@@ -255,7 +255,7 @@ function CameraController({
 function OrbitRing({ radius }: { radius: number }) {
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]}>
-      <torusGeometry args={[radius, 0.008, 8, 128]} />
+      <torusGeometry args={[radius, 0.008, 6, 96]} />
 
       <meshBasicMaterial
         color="#8b5cf6"
@@ -320,7 +320,7 @@ function DigitalParticles() {
   const positions = useRef<Float32Array | null>(null);
 
   if (!positions.current) {
-    const count = 350;
+    const count = 200;
     const data = new Float32Array(count * 3);
 
     for (let i = 0; i < count; i++) {
@@ -376,7 +376,7 @@ function TechnologySolarSystem({
     <group rotation={[0.25, 0, 0]}>
       <Float speed={1.5} rotationIntensity={0.2}>
         <mesh>
-          <sphereGeometry args={[0.85, 64, 64]} />
+          <sphereGeometry args={[0.85, 32, 32]} />
           <meshStandardMaterial
             color="#7c3aed"
             emissive="#7c3aed"
@@ -417,8 +417,87 @@ function TechnologySolarSystem({
 // MAIN PORTFOLIO APPLICATION
 // ========================================
 
+function ScrollAnimations() {
+  useEffect(() => {
+    const elements = document.querySelectorAll(
+      '.about-section, .skills-section, .projects-section, .experience-section, .contact-section'
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px',
+      }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, []);
+
+  return null;
+}
+
 export default function App() {
   const [selectedPlanet, setSelectedPlanet] = useState<string | null>(null);
+
+  const [activeSection, setActiveSection] = useState('home');
+
+useEffect(() => {
+  const sectionIds = [
+    'home',
+    'about',
+    'skills',
+    'experience',
+    'projects',
+    'contact',
+  ];
+
+  const updateActiveSection = () => {
+    const scrollPosition = window.scrollY + 160;
+  
+    let currentSection = 'home';
+  
+    // Detect whether the user has reached the bottom
+    const isAtBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 30;
+  
+    if (isAtBottom) {
+      setActiveSection('contact');
+      return;
+    }
+  
+    sectionIds.forEach((id) => {
+      const section = document.getElementById(id);
+  
+      if (section && section.offsetTop <= scrollPosition) {
+        currentSection = id;
+      }
+    });
+  
+    setActiveSection(currentSection);
+  };
+
+  window.addEventListener('scroll', updateActiveSection, {
+    passive: true,
+  });
+
+  updateActiveSection();
+
+  return () => {
+    window.removeEventListener('scroll', updateActiveSection);
+  };
+}, []);
+
 
 const planetPositions = useRef<Map<string, THREE.Vector3>>(
   new Map()
@@ -460,6 +539,7 @@ const downloadResume = async () => {
 };
   return (
     <div className="portfolio">
+      <ScrollAnimations />
 
       {/* NAVIGATION BAR */}
 
@@ -469,13 +549,24 @@ const downloadResume = async () => {
         </a>
 
         <div className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-<a href="#experience">Experience</a>
-<a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </div>
+  {[
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'contact', label: 'Contact' },
+  ].map((item) => (
+    <a
+      key={item.id}
+      href={`#${item.id}`}
+      className={activeSection === item.id ? 'active' : ''}
+      aria-current={activeSection === item.id ? 'location' : undefined}
+    >
+      {item.label}
+    </a>
+  ))}
+</div>
       </nav>
 
       {/* HOME SECTION */}
@@ -503,7 +594,14 @@ const downloadResume = async () => {
       {/* 3D TECHNOLOGY SOLAR SYSTEM */}
 
 <div className="canvas-container solar-container">
-  <Canvas camera={{ position: [0, 5, 12], fov: 50 }}>
+  <Canvas
+  camera={{ position: [0, 5, 12], fov: 50 }}
+  dpr={[1, 1.5]}
+  gl={{
+    antialias: true,
+    powerPreference: 'high-performance',
+  }}
+>
     <ambientLight intensity={1} />
 
     <pointLight
@@ -783,6 +881,16 @@ const downloadResume = async () => {
         </div>
 
       </section>
+      <footer className="portfolio-footer">
+  <p>
+    © {new Date().getFullYear()} Vishwjeet Singh.
+    All Rights Reserved.
+  </p>
+
+  <p>
+    Built with React, TypeScript & Three.js 💜
+  </p>
+</footer>
 
     </div>
   );
