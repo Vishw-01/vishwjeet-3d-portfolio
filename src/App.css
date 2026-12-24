@@ -766,3 +766,374 @@ html {
     transition: none;
   }
 }
+/* =========================================
+   PREMIUM GLASSMORPHISM UI
+========================================= */
+
+/* Glass effect for portfolio cards */
+
+.skill-card,
+.project-card,
+.experience-card {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.15),
+    rgba(6, 182, 212, 0.05)
+  );
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 22px;
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Premium hover animation */
+
+.skill-card:hover,
+.project-card:hover,
+.experience-card:hover {
+  transform: translateY(-8px) scale(1.02);
+
+  border-color: rgba(167, 139, 250, 0.8);
+
+  box-shadow:
+    0 15px 45px rgba(124, 58, 237, 0.25),
+    0 0 25px rgba(6, 182, 212, 0.12);
+}
+
+/* Gradient section headings */
+
+.about-section h2,
+.skills-section h2,
+.projects-section h2,
+.experience-section h2,
+.contact-section h2 {
+  background: linear-gradient(
+    90deg,
+    #a78bfa,
+    #22d3ee,
+    #c084fc
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #a78bfa;
+}
+
+/* Improved project card layout */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.project-card .project-tech {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+/* Enhanced technology badges */
+
+.experience-tech span {
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+
+  backdrop-filter: blur(10px);
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.experience-tech span:hover {
+  background: rgba(139, 92, 246, 0.35);
+  transform: translateY(-3px);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card,
+  .project-card,
+  .experience-card,
+  .experience-tech span {
+    transition: none;
+  }
+
+  .skill-card:hover,
+  .project-card:hover,
+  .experience-card:hover,
+  .experience-tech span:hover {
+    transform: none;
+  }
+}
+/* =========================================
+   SCROLL-TRIGGERED ANIMATIONS
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-section,
+  .skills-section,
+  .projects-section,
+  .experience-section,
+  .contact-section {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s ease;
+  }
+
+  .about-section.visible,
+  .skills-section.visible,
+  .projects-section.visible,
+  .experience-section.visible,
+  .contact-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-section,
+  .skills-section,
+  .projects-section,
+  .experience-section,
+  .contact-section {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* =========================================
+   PREMIUM TYPOGRAPHY
+========================================= */
+
+/* Global typography */
+
+body {
+  font-family:
+    "Segoe UI",
+    Inter,
+    Arial,
+    sans-serif;
+
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Main hero heading */
+
+.glow-text {
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+  margin: 20px auto;
+}
+
+/* Developer title */
+
+.typing-text {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin: 15px auto;
+}
+
+/* Hero description */
+
+.description {
+  max-width: 650px;
+  margin: 25px auto;
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  line-height: 1.8;
+  color: #cbd5e1;
+}
+
+/* Section headings */
+
+.about-section h2,
+.skills-section h2,
+.projects-section h2,
+.experience-section h2,
+.contact-section h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  line-height: 1.25;
+  margin-bottom: 30px;
+}
+
+/* Card headings */
+
+.skill-card h3,
+.project-card h3,
+.experience-card h3 {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 650;
+  letter-spacing: -0.3px;
+}
+
+/* Paragraph readability */
+
+.about-section p,
+.project-card p,
+.experience-card p,
+.contact-section p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #cbd5e1;
+}
+
+/* Navigation typography */
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: 0.3px;
+}
+
+/* Buttons */
+
+.project-button,
+.resume-button,
+.contact-buttons a {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Mobile typography */
+
+@media (max-width: 480px) {
+  .glow-text {
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
+    letter-spacing: -0.5px;
+  }
+
+  .description {
+    font-size: 0.95rem;
+  }
+
+  .about-section h2,
+  .skills-section h2,
+  .projects-section h2,
+  .experience-section h2,
+  .contact-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+}
+/* =========================================
+   ACTIVE NAVIGATION HIGHLIGHTING
+========================================= */
+
+.nav-links a {
+  position: relative;
+  padding: 8px 4px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a.active {
+  color: #c4b5fd;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(167, 139, 250, 0.65);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7c3aed, #22d3ee);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.nav-links a.active::after,
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a,
+  .nav-links a::after {
+    transition: none;
+  }
+}
+/* =========================================
+   ACCESSIBILITY IMPROVEMENTS
+========================================= */
+
+/* Visible keyboard focus */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 4px;
+}
+
+/* Improve navigation accessibility */
+
+.nav-links a {
+  border-radius: 4px;
+}
+
+/* Better text selection */
+
+::selection {
+  background: #7c3aed;
+  color: white;
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Portfolio Footer */
+
+.portfolio-footer {
+  padding: 30px 20px;
+  margin-top: 40px;
+  border-top: 1px solid rgba(167, 139, 250, 0.2);
+  text-align: center;
+  background: rgba(8, 8, 22, 0.6);
+}
+
+.portfolio-footer p {
+  color: #94a3b8;
+  font-size: 14px;
+  margin: 8px 0;
+}
